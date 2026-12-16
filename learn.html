@@ -93,13 +93,64 @@
       </div>
     </section> -->
 
+    <!-- Self-Paced Curriculum -->
+    <section class="section-sm" id="self-paced">
+      <div class="container">
+        <div class="camp-banner aos">
+          <div class="camp-banner-left">
+            <span class="section-tag">New</span>
+            <h2>Self-Paced <span class="gradient-text">Python &amp; AI Curriculum</span></h2>
+            <p>Prefer to learn on your own schedule? Work through a free curriculum exploring Python and AI at your own pace — no fixed meeting times required, with optional Zoom meetings for extra support whenever you need it.</p>
+            <div class="announce-session-callout" style="margin-bottom:1.5rem;">
+              💻 <strong>Our curriculum runs on Google Colab, so there's nothing to install</strong> — just bring a laptop with a personal Google account!
+            </div>
+            <div class="camp-actions">
+              <a href="#signup" class="btn btn-primary">Sign Up for the Curriculum →</a>
+            </div>
+          </div>
+          <div class="camp-banner-right">
+            <div class="camp-card-stack">
+              <div class="camp-info-card">
+                <div class="camp-info-icon">🧭</div>
+                <div>
+                  <div class="camp-info-label">Pace</div>
+                  <div class="camp-info-val">Self-Paced</div>
+                </div>
+              </div>
+              <div class="camp-info-card">
+                <div class="camp-info-icon">⏱️</div>
+                <div>
+                  <div class="camp-info-label">Duration</div>
+                  <div class="camp-info-val">4–6 Weeks</div>
+                </div>
+              </div>
+              <div class="camp-info-card">
+                <div class="camp-info-icon">🙋</div>
+                <div>
+                  <div class="camp-info-label">Support</div>
+                  <div class="camp-info-val">Zoom, as needed</div>
+                </div>
+              </div>
+              <div class="camp-info-card">
+                <div class="camp-info-icon">💰</div>
+                <div>
+                  <div class="camp-info-label">Cost</div>
+                  <div class="camp-info-val">Free</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Summer Camp -->
     <section class="section-sm" id="summer-camp" style="background:var(--bg-1);">
 
       <div class="container">
         <div class="camp-banner aos">
           <div class="camp-banner-left">
-            <p class="camp-update">Sunday Evening Series starts November 8 — sign up for the Zoom link!</p>
+            <p class="camp-update">Sunday Evening Series is live — sign up for the Zoom link!</p>
             <h2>AI &amp; CS Learning Sessions</h2>
             <p>A free, hands-on fall program for students with zero experience. You'll go from "what is code?" to finishing a real Python project you built yourself.</p>
             <ul class="camp-highlights">
@@ -120,8 +171,8 @@
               <div class="camp-info-card">
                 <div class="camp-info-icon">📅</div>
                 <div>
-                  <div class="camp-info-label">Starts</div>
-                  <div class="camp-info-val">November 8</div>
+                  <div class="camp-info-label">Status</div>
+                  <div class="camp-info-val">Ongoing</div>
                 </div>
               </div>
               <div class="camp-info-card">
@@ -170,8 +221,8 @@
       <div class="container" style="max-width:680px;">
         <div class="section-header aos">
           <span class="section-tag">Sign Up</span>
-          <h2>Get the <span class="gradient-text">Zoom link</span></h2>
-          <p>Sign up for the Sunday Evening Series and we'll email you the Zoom link before each session.</p>
+          <h2>Get <span class="gradient-text">Started</span></h2>
+          <p>Sign up below and we'll follow up with next steps — including the Zoom link if you join a live series.</p>
         </div>
         <div class="form-card aos">
           <form id="learn-form" novalidate>
@@ -200,9 +251,34 @@
                 <option>Graduate / Other</option>
               </select>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Get Zoom Link →</button>
+            <div class="form-group">
+              <label>What are you interested in? *</label>
+              <div style="display:flex;flex-direction:column;gap:0.6rem;">
+                <label style="display:flex;align-items:center;gap:0.6rem;font-weight:400;color:var(--text-1);">
+                  <input type="checkbox" name="interest" value="Sunday Evening Series" style="width:auto;" />
+                  💻 Sunday Evening Series
+                </label>
+                <label style="display:flex;align-items:center;gap:0.6rem;font-weight:400;color:var(--text-1);">
+                  <input type="checkbox" name="interest" value="Self-Paced Curriculum" style="width:auto;" />
+                  🐍 Self-Paced Curriculum
+                </label>
+                <label style="display:flex;align-items:center;gap:0.6rem;font-weight:400;color:var(--text-1);">
+                  <input type="checkbox" id="l-chapter" name="interest" value="Start a Chapter" style="width:auto;" />
+                  🚀 Start a Chapter at my school
+                </label>
+              </div>
+            </div>
+            <div class="form-group" id="chapter-location-group" style="display:none;">
+              <label for="l-chapter-location">Where would you like to start a chapter?</label>
+              <input type="text" id="l-chapter-location" name="chapter_location" placeholder="e.g. Ann Arbor, MI or Lincoln High School" />
+            </div>
+            <div class="form-group">
+              <label for="l-goals">Anything else we should know? (optional)</label>
+              <textarea id="l-goals" name="goals" placeholder="Your goals, background, or anything else that's relevant..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Sign Me Up →</button>
             <div class="success-msg" id="learn-success">
-              🎉 You're in! We'll email you the Zoom link before the next session.
+              🎉 You're in! We'll follow up with the Zoom link and next steps.
             </div>
           </form>
         </div>
@@ -217,10 +293,27 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.aos').forEach(el => observer.observe(el));
 
+    // Toggle chapter location field + pre-check when arriving with ?chapter=1
+    (function () {
+      const checkbox = document.getElementById('l-chapter');
+      const locationGroup = document.getElementById('chapter-location-group');
+      checkbox.addEventListener('change', () => {
+        locationGroup.style.display = checkbox.checked ? 'flex' : 'none';
+      });
+      if (new URLSearchParams(window.location.search).get('chapter') === '1') {
+        checkbox.checked = true;
+        locationGroup.style.display = 'flex';
+      }
+    })();
+
     const LEARN_ENDPOINT = 'https://formspree.io/f/mpqkknlk';
 
     document.getElementById('learn-form').addEventListener('submit', async e => {
       e.preventDefault();
+      if (!e.target.querySelector('input[name="interest"]:checked')) {
+        alert('Please select at least one option you\'re interested in.');
+        return;
+      }
       const btn = e.target.querySelector('[type=submit]');
       btn.textContent = 'Sending…';
       btn.disabled = true;
