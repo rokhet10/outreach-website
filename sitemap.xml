@@ -62,8 +62,13 @@
   </url>
 
   <url>
-    <loc>https://codereach.org/ananth-kannapan.html</loc>
+    <loc>https://codereach.org/ananth-kannappan.html</loc>
     <lastmod>2026-05-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://codereach.org/nguyen-van-ngo.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
