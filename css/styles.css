@@ -1487,3 +1487,5 @@ footer {
 }
 
 [data-theme="dark"] footer { background: var(--bg-1); }
+
+.team-group-title { text-align: center; font-size: 1.125rem; margin: 3rem 0 1.25rem; color: var(--text-2); }
